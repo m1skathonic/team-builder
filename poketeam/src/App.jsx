@@ -582,7 +582,7 @@ function CoverageCharts({
   function renderTypeHeader(type) {
     return (
       <span className="coverage-type-heading">
-        <img src={`/type-icons/${type}.png`} alt="" />
+        <img src={`${import.meta.env.BASE_URL}type-icons/${type.toLowerCase()}.png`} alt="" />
         <span>{titleCase(type)}</span>
       </span>
     );
