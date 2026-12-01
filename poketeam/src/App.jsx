@@ -264,14 +264,16 @@ function TypeBadge({ type, compact = false }) {
   );
 }
 
+
 function MoveSlot({
   move,
   moveOptions,
   allowAllMoves,
   onChange,
   index,
+  pokemonIndex,
 }) {
-  const listId = `move-options-${index}`;
+  const listId = `move-options-${pokemonIndex}-${index}`;
 
   return (
     <div className="move-slot">
@@ -324,6 +326,11 @@ function PokemonRow({
   const moveOptions = allowAllMoves
     ? allMoves
     : (pokemon?.learnedMoves || []);
+      console.log("PokemonRow props:", {
+      index,
+      pokemon,
+      learnedMoves: pokemon?.learnedMoves?.length,
+    });
 
   const canShowAbility =
     pokemon &&
@@ -507,6 +514,7 @@ function PokemonRow({
               <MoveSlot
                 key={moveIndex}
                 index={moveIndex}
+                pokemonIndex={index}
                 move={move}
                 moveOptions={moveOptions}
                 allowAllMoves={allowAllMoves}
