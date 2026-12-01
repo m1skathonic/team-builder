@@ -684,17 +684,24 @@ function CoverageCharts({
               <tr key={row.type}>
                 <th>{renderTypeHeader(row.type)}</th>
 
-                {row.counts.map((count, index) => (
-                  <td key={index} className="matchup-cell">
-                    {count === null ? (
-                      <span className="empty-column">—</span>
-                    ) : count === 0 ? (
-                      <span className="no-offensive-coverage">X</span>
-                    ) : (
-                      <span className="offensive-count">{count}</span>
-                    )}
-                  </td>
-                ))}
+               {row.counts.map((count, index) => (
+              <td
+                key={index}
+                className={
+                  count === null
+                    ? "matchup-cell"
+                    : `summary-number coverage-number ${getCoverageColor(count)}`
+                }
+              >
+                {count === null ? (
+                  <span className="empty-column">—</span>
+                ) : count === 0 ? (
+                  <span className="no-offensive-coverage">X</span>
+                ) : (
+                  count
+                )}
+              </td>
+            ))}
 
                 <td className="summary-number">{row.noCoverage}</td>
                 <td className="summary-number covered-number">{row.covered}</td>
