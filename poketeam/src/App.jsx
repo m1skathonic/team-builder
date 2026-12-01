@@ -247,7 +247,7 @@ function TypeBadge({ type, compact = false }) {
     >
       {compact ? (
         <img
-          src={`${import.meta.env.BASE_URL}type-icons/${type}.png`}
+          src={`${import.meta.env.BASE_URL}type-icons/${type.toLowerCase()}.png`}
           alt={titleCase(type)}
         />
       ) : (
