@@ -247,7 +247,7 @@ function TypeBadge({ type, compact = false }) {
     >
       {compact ? (
         <img
-          src={`/type-icons/${type}.png`}
+          src={`${import.meta.env.BASE_URL}type-icons/${type}.png`}
           alt={titleCase(type)}
         />
       ) : (
@@ -333,7 +333,7 @@ function PokemonRow({
          {pokemon?.sprite ? (
         <img
           className="pokemon-sprite"
-          src={pokemon.sprite}
+          src={`${import.meta.env.BASE_URL}${pokemon.sprite}`}
           alt={pokemon.name}
         />
       ) : (
