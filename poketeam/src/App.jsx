@@ -333,7 +333,7 @@ function PokemonRow({
          {pokemon?.sprite ? (
         <img
           className="pokemon-sprite"
-          src={`${import.meta.env.BASE_URL}${pokemon.sprite}`}
+          src={pokemon.sprite}
           alt={pokemon.name}
         />
       ) : (
@@ -674,7 +674,6 @@ function CoverageCharts({
                   )}
                 </th>
               ))}
-              <th>No Coverage</th>
               <th>Covered</th>
             </tr>
           </thead>
@@ -684,27 +683,27 @@ function CoverageCharts({
               <tr key={row.type}>
                 <th>{renderTypeHeader(row.type)}</th>
 
-               {row.counts.map((count, index) => (
-              <td
-                key={index}
-                className={
-                  count === null
-                    ? "matchup-cell"
-                    : `summary-number coverage-number ${getCoverageColor(count)}`
-                }
-              >
-                {count === null ? (
-                  <span className="empty-column">—</span>
-                ) : count === 0 ? (
-                  <span className="no-offensive-coverage">X</span>
-                ) : (
-                  count
-                )}
-              </td>
-            ))}
+                {row.counts.map((count, index) => (
+                  <td key={index} className="matchup-cell">
+                    {count === null ? (
+                      <span className="empty-column">—</span>
+                    ) : count === 0 ? (
+                      <span className="no-offensive-coverage">X</span>
+                    ) : (
+                      <span className="offensive-count">{count}</span>
+                    )}
+                  </td>
+                ))}
 
-                <td className="summary-number">{row.noCoverage}</td>
-                <td className="summary-number covered-number">{row.covered}</td>
+                <td
+                  className={`summary-number covered-number ${
+                    row.covered === 0
+                      ? "no-coverage-zero"
+                      : `coverage-level-${Math.min(row.covered, 4)}`
+                  }`}
+                >
+                  {row.covered}
+                </td>
               </tr>
             ))}
           </tbody>

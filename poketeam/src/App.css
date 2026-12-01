@@ -789,6 +789,18 @@ select:disabled {
   font-weight: 800;
 }
 
+.offensive-count {
+  display: inline-flex;
+  min-width: 27px;
+  min-height: 27px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  color: #bbf7d0;
+  background: #174a39;
+  font-weight: 800;
+}
+
 @media (max-width: 650px) {
   .coverage-section {
     padding: 10px;
@@ -825,4 +837,76 @@ select:disabled {
 
 .footer a:hover {
   text-decoration: underline;
+}
+
+/* Offensive Covered column */
+
+.covered-number {
+  min-width: 75px;
+  text-align: center;
+  transition: background-color 150ms ease;
+}
+
+/* Zero coverage - red */
+
+.covered-number.no-coverage-zero {
+  color: #fee2e2;
+  background: #a83f4d;
+}
+
+/* Positive coverage - blue gradient */
+
+.covered-number.coverage-level-1 {
+  color: #dbeafe;
+  background: #34577c;
+}
+
+.covered-number.coverage-level-2 {
+  color: #eff6ff;
+  background: #28649a;
+}
+
+.covered-number.coverage-level-3 {
+  color: #ffffff;
+  background: #1d70bd;
+}
+
+.covered-number.coverage-level-4 {
+  color: #ffffff;
+  background: #124b91;
+}
+
+.covered-number {
+  min-width: 75px;
+  text-align: center;
+  transition: background-color 150ms ease;
+}
+
+/* Zero coverage - red */
+
+.covered-number.no-coverage-zero {
+  color: #fee2e2;
+  background: #a83f4d;
+}
+
+/* Positive coverage - blue gradient */
+
+.covered-number.coverage-level-1 {
+  color: #dbeafe;
+  background: #34577c;
+}
+
+.covered-number.coverage-level-2 {
+  color: #eff6ff;
+  background: #28649a;
+}
+
+.covered-number.coverage-level-3 {
+  color: #ffffff;
+  background: #1d70bd;
+}
+
+.covered-number.coverage-level-4 {
+  color: #ffffff;
+  background: #124b91;
 }
