@@ -717,6 +717,22 @@ select:disabled {
   background: #482631;
 }
 
+.multiplier-two-symbol {
+  font-size: 24px;
+}
+
+.quarter-multiplier-symbol {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid currentColor;
+  border-radius: 1px;
+  font-size: inherit;
+  line-height: 1;
+}
+
 .summary-number {
   min-width: 55px;
   color: #e2e8f0;

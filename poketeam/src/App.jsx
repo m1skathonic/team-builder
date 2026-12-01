@@ -154,12 +154,19 @@ function formatMultiplier(value) {
 function multiplierSymbol(value) {
   const symbols = {
     0: "✕",
-    0.25: "▼̇",
-    0.5: "▼",
+    0.5: "▲",
     1: "—",
-    2: "●",
+    2: <span className="multiplier-two-symbol">●</span>,
     4: "⊙",
   };
+
+if (value === 0.25) {
+  return (
+    <span className="quarter-multiplier-symbol">
+      ▲
+    </span>
+  );
+}
 
   return symbols[value] ?? formatMultiplier(value);
 }
@@ -1031,7 +1038,7 @@ function changeMove(index, moveIndex, value) {
             onChange={(event) => setMultiplierDisplay(event.target.value)}
           >
             <option value="text">Text</option>
-            <option value="symbol">Symbols</option>
+            <option value="symbols">Symbols</option>
           </select>
         </div>
       </div>
