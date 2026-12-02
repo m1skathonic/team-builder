@@ -728,23 +728,51 @@ function CoverageCharts({
   );
 }
 
-export default function App() {
-  const [pokemonNames, setPokemonNames] = useState([]);
-  const [abilities, setAbilities] = useState([]);
-  const [allMoves, setAllMoves] = useState([]);
-  const [team, setTeam] = useState(Array(6).fill(null));
-  const [drafts, setDrafts] = useState(Array(6).fill(""));
-  const [allowAllMoves, setAllowAllMoves] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [generation, setGeneration] = useState(9);
-  const [multiplierDisplay, setMultiplierDisplay] = useState("text");
-  const [typeData, setTypeData] = useState({});
+const STORAGE_KEY = "pokemon-team-builder";
+  export default function App() {
+    const [pokemonNames, setPokemonNames] = useState([]);
+    const [abilities, setAbilities] = useState([]);
+    const [allMoves, setAllMoves] = useState([]);
+    const [team, setTeam] = useState(() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(saved?.team) && saved.team.length === 6
+          ? saved.team
+          : Array(6).fill(null);
+      } catch {
+        return Array(6).fill(null);
+      }
+    });
 
-  useEffect(() => {
+    const [drafts, setDrafts] = useState(() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(saved?.drafts) && saved.drafts.length === 6
+          ? saved.drafts
+          : Array(6).fill("");
+      } catch {
+        return Array(6).fill("");
+      }
+    });
+    const [allowAllMoves, setAllowAllMoves] = useState(false);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+    const [generation, setGeneration] = useState(9);
+    const [multiplierDisplay, setMultiplierDisplay] = useState("text");
+    const [typeData, setTypeData] = useState({});
 
-async function loadLists() {
-  try {
+    // Save the team automatically
+    useEffect(() => {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ team, drafts })
+      );
+    }, [team, drafts]);
+
+    // Existing code that loads Pokémon data
+    useEffect(() => {
+
+async function loadLists() {  try {
     const [pokemonData, abilityData, moveData, typeList] = await Promise.all([
       getData(`${API}/pokemon?limit=2000`),
       getData(`${API}/ability?limit=2000`),
